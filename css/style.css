@@ -1,0 +1,1044 @@
+
+    /* --- HEADER STYLES --- */
+    :root {
+      --gold: #b89b6a; /* Theme Color */
+      --black: #222;
+      --text-gray: #666;
+    }
+
+    /* --- PRELOADER CSS --- */
+        
+        /* 1. Loader Container - Poori screen cover karega */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Image ke background se match karta hua light gray color */
+            background-color: #e8e8e8; 
+            z-index: 99999; /* Sabse upar rahe */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        /* 2. Logo Animation Styling */
+        .loader-logo {
+            width: 250px; /* Logo ka size adjust karein */
+            height: auto;
+            /* Animation define kar rahe hain */
+            animation: luxuryPulse 2.5s ease-in-out infinite;
+        }
+
+        /* 3. The Unique Animation Keyframes */
+        @keyframes luxuryPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+                /* Shuru mein koi glow nahi */
+                filter: drop-shadow(0 0 0px rgba(184, 155, 106, 0)); 
+            }
+            50% {
+                transform: scale(1.05); /* Thoda sa bada hoga */
+                opacity: 1;
+                /* Gold color ka soft glow effect */
+                filter: drop-shadow(0 0 20px rgba(184, 155, 106, 0.6)); 
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0.8;
+                 /* Wapas normal */
+                filter: drop-shadow(0 0 0px rgba(184, 155, 106, 0));
+            }
+        }
+
+        /* 4. Class to hide the loader (JS add karega) */
+        .loader-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+    /* Main Header Area */
+    .main-header {
+      padding: 25px 0;
+      background: #fff;
+    }
+
+    /* Logo Styles */
+    .logo-text {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      line-height: 1;
+      text-decoration: none;
+      letter-spacing: -1px;
+    }
+    .logo-text span {
+      color: var(--black);
+    }
+    .logo-sub {
+      font-size: 12px;
+      color: #888;
+      letter-spacing: 1px;
+      display: block;
+      margin-top: -3px;
+    }
+
+    /* Search Bar with Dropdown */
+    .header-search {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .search-group {
+      border: 1px solid #ddd;
+      border-radius: 50px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+    .search-input {
+      border: none;
+      box-shadow: none;
+      padding-left: 20px;
+      font-size: 14px;
+      height: 45px;
+    }
+    .search-input:focus {
+      box-shadow: none;
+    }
+    
+    /* Category Select inside Search */
+    .search-select {
+      border: none;
+      border-left: 1px solid #eee;
+      color: #666;
+      font-size: 14px;
+      padding: 0 15px;
+      height: 30px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-btn {
+      background-color: var(--gold);
+      color: #fff;
+      border: none;
+      width: 50px;
+      height: 45px;
+      border-radius: 0 50px 50px 0;
+      transition: 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-btn:hover {
+      background-color: var(--black);
+    }
+
+    /* Header Icons */
+    .header-icons .icon-btn {
+      font-size: 24px;
+      color: #333;
+      margin-left: 20px;
+      position: relative;
+      text-decoration: none;
+    }
+    .cart-badge {
+      position: absolute;
+      top: -5px;
+      right: -10px;
+      background-color: var(--gold);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Navigation Bar */
+    .nav-bar-wrapper {
+      background-color: #fcfcfc;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+    
+    /* Categories Button */
+    .cat-btn {
+      background-color: var(--gold);
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 15px 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+    .cat-btn:hover {
+      color: #fff;
+      opacity: 0.9;
+    }
+
+    /* Main Menu Links */
+    .main-menu {
+      display: flex;
+      gap: 30px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .main-menu li a {
+      text-decoration: none;
+      color: var(--black);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 15px 0;
+      display: block;
+      transition: 0.3s;
+    }
+    .main-menu li a:hover {
+      color: var(--gold);
+    }
+    .main-menu li a i {
+      font-size: 10px;
+      margin-left: 3px;
+    }
+
+
+    
+  
+    /* --- SLIDER CONTAINER --- */
+    .main-slider-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 5px;
+    }
+
+    .slide-item {
+        display: none; /* Sabko chupao */
+        position: relative;
+        width: 100%;
+        height: 500px; /* Slider ki Height fix karein (yahan se size adjust karein) */
+    }
+
+    .slide-item.active {
+        display: block; /* Sirf active wala dikhao */
+    }
+
+    /* --- FULL WIDTH IMAGE --- */
+    .slide-img-wrap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 100%;
+        z-index: 1; /* Image peeche rahegi */
+    }
+    .slide-img-wrap img{
+height: 530px;
+width: 890px;
+    }
+
+    
+
+    /* --- TEXT OVERLAY --- */
+    .slide-text {
+        position: absolute;
+        top: 50%;
+        left: 60px; /* Left se thoda door */
+        transform: translateY(-50%); /* Vertically Center */
+        z-index: 2; /* Text image ke upar rahega */
+        max-width: 500px;
+    }
+
+    /* Text Styling */
+    .slide-tag {
+        color: #b89b6a; /* Gold Color */
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        display: block;
+        margin-bottom: 10px;
+        background: rgba(255, 255, 255, 0.8); /* Taaki text image ke upar saaf dikhe */
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 3px;
+    }
+
+    .slide-text h2 {
+        font-size: 50px;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 20px;
+        color: #222; /* Text color */
+    }
+
+    .price-wrap {
+        font-size: 20px;
+        margin-bottom: 30px;
+        font-weight: 500;
+        color: #333;
+    }
+    
+    .price-wrap span {
+        color: #b89b6a;
+        font-weight: 700;
+        font-size: 24px;
+    }
+
+    .shop-btn-link {
+        padding: 12px 35px;
+        background: #222;
+        color: #fff !important;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        text-transform: uppercase;
+    }
+    .shop-btn-link:hover {
+        background: #b89b6a;
+    }
+
+    /* --- DOTS --- */
+    .slider-dots {
+        position: absolute;
+        bottom: 25px;
+        left: 60px;
+        z-index: 3;
+        display: flex;
+        gap: 10px;
+    }
+    .dot {
+        width: 12px; height: 12px; border: 2px solid #b89b6a; border-radius: 50%; cursor: pointer; transition: 0.3s;
+    }
+    .dot.active { background: #b89b6a; }
+
+
+
+    /* --- SIDE BANNER CONTAINER --- */
+    .side-banner-1 {
+        position: relative; /* Zaroori hai */
+        height: 270px; /* Height fix karein taaki dono cards barabar dikhein */
+        background-image: url(../images/slider-4.jpg); 
+        border-radius: 5px;
+        overflow: hidden; /* Agar image badi ho to card ke bahar na nikle */
+        display: flex;
+        align-items: center; /* Text vertically center karne ke liye */
+    }
+     .side-banner-2 {
+        position: relative; /* Zaroori hai */
+        height: 270px; /* Height fix karein taaki dono cards barabar dikhein */
+        background-image: url(../images/slider-5.jpg); 
+        border-radius: 5px;
+        overflow: hidden; /* Agar image badi ho to card ke bahar na nikle */
+        display: flex;
+        align-items: center; /* Text vertically center karne ke liye */
+    }
+    
+
+
+    /* --- BACKGROUND IMAGE SETTINGS --- */
+    .side-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Image stretch nahi hogi, crop hoke fit hogi */
+        z-index: 1; /* Image sabse peeche */
+    }
+
+    /* --- TEXT OVERLAY SETTINGS --- */
+    .side-text {
+        position: relative;
+        z-index: 2; /* Text image ke upar rahega */
+        padding: 30px;
+        width: 100%;
+    }
+
+    /* Text Colors Visibility */
+    /* Agar background image dark hai to text white karein, nahi to black rehne dein */
+    .side-text h3 {
+        font-weight: 700;
+        font-size: 24px;
+        margin-bottom: 5px;
+        color: #222; /* Default Black Text */
+    }
+    
+   
+
+ 
+   
+    .side-img {
+        position: absolute;
+        right: -20px;
+        bottom: -20px;
+        max-height: 100%;
+        max-width: 60%;
+        object-fit: contain;
+    }
+
+    .side-text {
+        position: relative;
+        z-index: 2;
+        padding: 30px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+    }
+    
+    .side-text h3 {
+        font-weight: 600;
+        margin-bottom: 5px;
+    }
+    
+    .text-gold { color: #b89b6a; }
+
+    /* Slider Dots (CSS add kar raha hu taaki wo bhi dikhe) */
+    .slider-dots {
+        position: absolute;
+        bottom: 20px;
+        left: 50px;
+        display: flex;
+        gap: 10px;
+        z-index: 10;
+    }
+    .dot {
+        width: 12px; height: 12px; border: 2px solid #b89b6a; border-radius: 50%; cursor: pointer;
+    }
+    .dot.active { background: #b89b6a; }
+    
+    /* Active Slide Logic */
+    .slide-item { display: none; }
+    .slide-item.active { display: block; }
+
+
+
+    /* Mobile Responsive adjustments */
+    @media (max-width: 991px) {
+      .search-area, .icon-area { margin-top: 15px; text-align: center; }
+      .header-search { margin: 0 auto; }
+      .main-menu { display: none; } /* Hide menu on mobile for now (requires JS toggler) */
+      .cat-btn { width: 100%; justify-content: center; }
+    }
+    :root {
+      --gold: #b89b6a;
+      --black: #000;
+      --white: #ffffff;
+      --slider-bg: #F2F3F5;
+      --text-dark: #111;
+      --gray-light: #f9f9f9;
+    }
+
+    body { font-family: 'Poppins', sans-serif; background-color: white; color: #000; }
+    
+    /* --- UTILITIES --- */
+    .text-gold { color: var(--gold) !important; }
+    .bg-gold { background-color: var(--gold) !important; }
+    .btn-dark { background: var(--black); border: none; border-radius: 0; padding: 10px 25px; transition: 0.3s; }
+    .btn-dark:hover { background: var(--gold); }
+    .shop-btn-link { 
+      color: var(--black); font-weight: 700; text-transform: uppercase; 
+      text-decoration: none; border-bottom: 2px solid var(--black); 
+      font-size: 0.8rem; letter-spacing: 1px; padding-bottom: 3px; 
+      transition: 0.3s; 
+    }
+    .shop-btn-link:hover { opacity: 0.7; border-color: var(--gold); color: var(--gold); }
+
+    /* --- HEADER & HERO (Existing) --- */
+    .navbar-brand { font-weight: 700; letter-spacing: 1px; color: var(--gold) !important; }
+    .nav-link { color: #555 !important; font-size: 14px; font-weight: 600; text-transform: uppercase; }
+    .nav-link.active, .nav-link:hover { color: var(--gold) !important; }
+    
+    .hero-section { font-family: 'Jost', sans-serif; }
+    .main-slider-wrapper { position: relative; height: 100%; min-height: 480px;     background: rgb(0 0 0 / 3%); overflow: hidden; display: flex; align-items: center; }
+    .slide-item { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; padding: 30px 60px; opacity: 0; transition: opacity 0.5s ease-in-out; pointer-events: none; }
+    .slide-item.active { opacity: 1; pointer-events: auto; z-index: 2; }
+    .slide-text h2 { font-size: 3.5rem; font-weight: 500; line-height: 1.1; color: var(--text-dark); margin-bottom: 15px; }
+    .hero-img { object-fit: contain; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1)); }
+   
+    .side-banner h3 { font-size: 1.6rem; font-weight: 500; margin-bottom: 5px; }
+    .side-img { max-height: 150px; object-fit: contain; }
+    .slider-dots { position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+    .dot { width: 10px; height: 10px; background: #ccc; border-radius: 50%; cursor: pointer; }
+    .dot.active { background: transparent; border: 2px solid var(--gold); }
+
+    /* --- DEAL OF THE DAY (Existing) --- */
+    .section-title { position: relative; display: inline-block; padding-bottom: 10px; margin-bottom: 30px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+    .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 50px; height: 3px; background: var(--gold); }
+    .deal-card { background: #fff; border: 1px solid #eee; padding: 15px; position: relative; transition: all 0.3s ease; }
+    .deal-card:hover { border-color: var(--gold); }
+    .badge-new { position: absolute; top: 15px; left: 15px; background-color: var(--gold); color: white; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; z-index: 5; }
+    .product-img-wrap { position: relative; height: 250px; display: flex; align-items: center; justify-content: center; background: #fdfdfd; margin-bottom: 15px; overflow: hidden; }
+    .product-img-wrap img { max-height: 200px; transition: transform 0.5s ease; }
+    .overlay-actions { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(184, 155, 106, 0.1); display: flex; align-items: center; justify-content: center; gap: 10px; opacity: 0; transform: translateY(20px); transition: all 0.3s ease; }
+    .deal-card:hover .overlay-actions { opacity: 1; transform: translateY(0); }
+    .deal-card:hover .product-img-wrap img { transform: scale(1.05); }
+    .action-btn { width: 40px; height: 40px; background: var(--gold); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; transition: 0.2s; }
+    .action-btn:hover { background: var(--black); }
+    .countdown-timer { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; }
+    .time-unit { background: #f0f0f0; width: 45px; height: 45px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+    .time-val { font-size: 14px; font-weight: 700; color: var(--black); }
+    .time-label { font-size: 9px; color: #777; text-transform: uppercase; margin-top: 2px; }
+
+    /* --- NEW: COLLECTION BANNERS (Split Section) --- */
+    .collection-banner-1 {
+        background-image: url(../images/banner-1.jpg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px;
+        min-height: 280px;
+        transition: transform 0.3s ease;
+    }
+    .collection-banner-2 {
+        background-image: url(../images/banner-2.jpg);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 40px;
+        min-height: 280px;
+        transition: transform 0.3s ease;
+    }
+    .collection-banner:hover { transform: translateY(-5px); }
+    .col-text h6 { font-size: 12px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .col-text h3 { font-size: 28px; font-weight: 500; color: var(--text-dark); margin-bottom: 10px; }
+    .col-text p { font-size: 14px; color: #666; margin-bottom: 25px; line-height: 1.6; max-width: 250px; }
+    .col-img img { max-height: 200px; filter: drop-shadow(5px 5px 15px rgba(0,0,0,0.1)); }
+
+    /* --- NEW: WIDE PROMO BANNER --- */
+    .wide-banner {
+        position: relative;
+        background-image: url('../images/banner-3.jpg') ;
+        padding: 80px 20px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+    /* Adding a light overlay to make text readable on image */
+    .wide-banner::before {
+        content: ""; position: absolute; top:0; left:0; right:0; bottom:0;
+        background: rgba(255,255,255,0.8); z-index: 1;
+    }
+    .wide-content { position: relative; z-index: 2; max-width: 600px; }
+    .wide-content h2 { font-family: 'Jost', sans-serif; font-size: 36px; color: var(--text-dark); font-weight: 600; margin-bottom: 10px; }
+    .wide-content p { color: #555; margin-bottom: 15px; font-size: 15px; }
+    .price-large { font-family: 'Jost', sans-serif; font-size: 32px; color: var(--gold); font-weight: 700; display: block; margin-bottom: 25px; }
+    .price-large small { font-size: 16px; color: #777; font-weight: 400; }
+
+    /* Responsive Tweaks */
+    @media (max-width: 991px) {
+        .main-slider-wrapper { min-height: 400px; }
+        .slide-item, .collection-banner { flex-direction: column-reverse; text-align: center; padding: 30px; }
+        .slide-text h2 { font-size: 2.5rem; }
+        .hero-img { max-height: 220px; margin-bottom: 20px; }
+        .side-banner { margin-top: 20px; }
+        .col-img img { margin-bottom: 20px; }
+        .col-text p { margin: 0 auto 20px auto; }
+    }
+    /* --- NEW: TABBED PRODUCT SECTION STYLES --- */
+    
+    /* Custom Tab Buttons */
+    .custom-tabs .nav-link {
+      background-color: var(--black);
+      color: #fff;
+      border-radius: 30px; /* Pill shape */
+      padding: 10px 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 14px;
+      margin: 0 5px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    /* Active Tab Color (Gold/Brown) */
+    .custom-tabs .nav-link.active {
+      background-color: var(--gold); 
+      color: #fff;
+    }
+
+    .custom-tabs .nav-link:hover {
+      opacity: 0.8;
+    }
+
+    /* Simple Product Card (No Timer) */
+    .simple-card {
+      border: 1px solid transparent;
+      padding: 15px;
+      transition: all 0.3s;
+      background: #fff;
+    }
+    .simple-card:hover {
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      border-color: #eee;
+    }
+    
+    /* Reusing existing overlay styles, just tweaking height */
+    .simple-img-wrap {
+      position: relative;
+      height: 280px; /* Thoda bada image area */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fcfcfc;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    .simple-img-wrap img {
+      max-height: 220px;
+      transition: transform 0.4s ease;
+    }
+    .simple-card:hover .simple-img-wrap img {
+      transform: scale(1.08);
+    }
+    
+    /* Icons Overlay reused */
+    .simple-card:hover .overlay-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* --- NEW: TABBED PRODUCT SECTION STYLES --- */
+    
+    /* Custom Tab Buttons */
+    .custom-tabs .nav-link {
+      background-color: var(--black);
+      color: #fff;
+      border-radius: 30px; /* Pill shape */
+      padding: 10px 30px;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 14px;
+      margin: 0 5px;
+      border: none;
+      transition: all 0.3s ease;
+    }
+    
+    /* Active Tab Color (Gold/Brown) */
+    .custom-tabs .nav-link.active {
+      background-color: #f0f0f0; 
+      color: #fff;
+    }
+
+    .custom-tabs .nav-link:hover {
+      opacity: 0.8;
+    }
+
+    /* Simple Product Card (No Timer) */
+    .simple-card {
+      border: 1px solid transparent;
+      padding: 15px;
+      transition: all 0.3s;
+      background: #fff;
+    }
+    .simple-card:hover {
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      border-color: #eee;
+    }
+    
+    /* Reusing existing overlay styles, just tweaking height */
+    .simple-img-wrap {
+      position: relative;
+      height: 280px; /* Thoda bada image area */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #fcfcfc;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    .simple-img-wrap img {
+      max-height: 220px;
+      transition: transform 0.4s ease;
+    }
+    .simple-card:hover .simple-img-wrap img {
+      transform: scale(1.08);
+    }
+    
+    /* Icons Overlay reused */
+    .simple-card:hover .overlay-actions {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* --- NEW: INSTAGRAM SECTION STYLES --- */
+    .insta-section {
+      text-align: center;
+      margin-top: 60px;
+      margin-bottom: 0; /* Chipka hua rahega footer ya next part se */
+      padding-bottom: 40px;
+    }
+    
+    .insta-icon {
+      font-size: 40px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    
+    .insta-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+    
+    /* Gold underline under title */
+    .insta-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    /* Instagram Grid (No Gaps) */
+    .insta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    
+    .insta-item {
+      flex: 0 0 20%; /* 5 images per row on desktop (100% / 5 = 20%) */
+      max-width: 20%;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    
+    .insta-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+      min-height: 250px; /* Ensure uniform height */
+    }
+
+    /* Hover Overlay Effect */
+    .insta-overlay {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .insta-overlay i {
+      color: white;
+      font-size: 30px;
+    }
+
+    .insta-item:hover .insta-overlay {
+      opacity: 1;
+    }
+    .insta-item:hover img {
+      transform: scale(1.1); /* Zoom effect */
+    }
+
+    /* Responsive: Mobile pe 2 images, Tablet pe 3 */
+    @media (max-width: 991px) {
+      .insta-item { flex: 0 0 33.33%; max-width: 33.33%; }
+    }
+    @media (max-width: 576px) {
+      .insta-item { flex: 0 0 50%; max-width: 50%; }
+      .insta-item img { min-height: 150px; }
+    }
+    /* --- NEW: SERVICE BAR & NEWS SECTION --- */
+    
+    /* Service Bar (Gold Background) */
+    .service-bar {
+      background-color: var(--gold);
+      color: #fff;
+      padding: 50px 0;
+    }
+    .service-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+    }
+    .service-icon {
+      font-size: 40px;
+      line-height: 1;
+    }
+    .service-content h5 {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+    .service-content p {
+      font-size: 13px;
+      margin: 0;
+      opacity: 0.9;
+      line-height: 1.5;
+    }
+
+    /* News/Blog Section */
+    .news-card {
+      border: none;
+      background: transparent;
+      margin-bottom: 20px;
+    }
+    .news-img-wrap {
+      overflow: hidden;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .news-img-wrap img {
+      width: 100%;
+      transition: transform 0.5s ease;
+    }
+    .news-card:hover .news-img-wrap img {
+      transform: scale(1.05);
+    }
+    
+    .news-meta {
+      font-size: 11px;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .news-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      display: block;
+      text-decoration: none;
+      font-family: 'Jost', sans-serif;
+    }
+    .news-excerpt {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px;
+    }
+    .read-more-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--black);
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 2px solid var(--black);
+      padding-bottom: 2px;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+    .read-more-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+    /* --- NEW: FOOTER STYLES --- */
+    footer {
+      background-color: #f9f9f9;
+      color: #000;
+      padding-top: 80px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-heading {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 25px;
+      color: var(--black);
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+    .footer-links a {
+      text-decoration: none;
+      color: #666;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    .footer-links a:hover {
+      color: var(--gold);
+    }
+
+    /* Newsletter Form */
+    .newsletter-text {
+      color: #777;
+      font-size: 14px;
+      margin-bottom: 25px;
+      line-height: 1.6;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .subscribe-form .form-control {
+      border-radius: 50px;
+      padding: 12px 25px;
+      border: 1px solid #eee;
+      background: #fff;
+      font-size: 14px;
+      margin-bottom: 15px;
+      box-shadow: none;
+    }
+    
+    .subscribe-btn {
+      width: 100%;
+      border-radius: 50px;
+      background-color: #b89b6a; /* Gold/Brown color from image */
+      color: white;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+      padding: 12px;
+      border: none;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+    .subscribe-btn:hover {
+      background-color: var(--black);
+    }
+
+    /* Social Icons */
+    .footer-social {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+    }
+    .footer-social a {
+      color: #555;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+    .footer-social a:hover {
+      color: var(--gold);
+    }
+
+    /* Copyright Area */
+    .copyright-area {
+      margin-top: 60px;
+      padding-bottom: 30px;
+      color: #999;
+      font-size: 13px;
+    }
+    /* --- NEW: CATEGORY DROPDOWN FUNCTIONALITY --- */
+    
+    /* Wrapper ko relative banayenge taaki list iske niche aaye */
+    .category-wrapper {
+      position: relative;
+    }
+
+    /* Category List Styles (Hidden by default) */
+    .category-dropdown-list {
+      position: absolute;
+      top: 100%; /* Button ke theek niche */
+      left: 0;
+      width: 100%;
+      background: #fff;
+      border: 1px solid #eee;
+      border-top: none;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      display: none; /* Chhupa hua */
+      z-index: 999; /* Sabse upar dikhe */
+    }
+
+    /* List Items Styling */
+    .category-dropdown-list li {
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .category-dropdown-list li:last-child {
+      border-bottom: none;
+    }
+
+    .category-dropdown-list a {
+      display: block;
+      padding: 12px 25px;
+      color: #555;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Hover Effect on List Items */
+    .category-dropdown-list a:hover {
+      background-color: #f9f9f9;
+      color: var(--gold);
+      padding-left: 30px; /* Thoda right shift effect */
+    }
+
+    /* SHOW MENU ON HOVER (Magic is here) */
+    .category-wrapper:hover .category-dropdown-list {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Animation for smooth opening */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Scroll To Top Button */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 45px;
+      height: 45px;
+      background: #333;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 999;
+      transition: 0.3s;
+      opacity: 0.8;
+      border: none;
+    }
+    .scroll-top-btn:hover {
+      background: var(--gold);
+      opacity: 1;
+    }
+  

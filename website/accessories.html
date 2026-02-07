@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STELINA – Luxury Perfume Store</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" >
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+      /* Theme Variables */
+      :root {
+          --gold: #b89b6a;
+          --black: #222;
+          --text-grey: #666;
+          --border-color: #eee;
+      }
+
+      /* Base CSS */
+      body { font-family: 'Poppins', sans-serif; color: var(--text-grey); }
+      a { text-decoration: none; color: inherit; transition: 0.3s; }
+      
+      /* Breadcrumb */
+      .breadcrumb-area {
+          padding: 20px 0;
+          background: #f9f9f9;
+          margin-bottom: 50px;
+      }
+      .breadcrumb-item a { text-decoration: none; color: var(--text-grey); }
+      .breadcrumb-item.active { color: var(--gold); }
+
+      /* Sidebar Widgets */
+      .sidebar-widget { margin-bottom: 40px; }
+      .widget-title {
+          font-family: 'Jost', sans-serif;
+          font-size: 16px;
+          font-weight: 600;
+          text-transform: uppercase;
+          margin-bottom: 20px;
+          position: relative;
+          padding-bottom: 10px;
+          letter-spacing: 1px;
+          color: var(--black);
+      }
+      .widget-title::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          width: 30px;
+          height: 2px;
+          background: var(--gold);
+      }
+
+      /* Filter Lists */
+      .filter-list li {
+          margin-bottom: 10px;
+          font-size: 14px;
+          color: var(--text-grey);
+          display: flex;
+          align-items: center;
+          cursor: pointer;
+          transition: 0.3s;
+      }
+      .filter-list li:hover { color: var(--gold); }
+      .filter-list input[type="checkbox"] {
+          margin-right: 10px;
+          accent-color: var(--black);
+      }
+
+      /* Price Range */
+      .price-filter-inputs {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+      }
+      .price-input {
+          width: 70px;
+          padding: 5px;
+          border: 1px solid #ddd;
+          font-size: 13px;
+          text-align: center;
+          outline: none;
+      }
+
+      /* Product Toolbar */
+      .shop-toolbar {
+          background: #f9f9f9;
+          padding: 10px 20px;
+          margin-bottom: 30px;
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: center;
+          border: 1px solid var(--border-color);
+      }
+      .toolbar-select {
+          border: 1px solid #ddd;
+          padding: 5px 10px;
+          font-size: 13px;
+          outline: none;
+          background: #fff;
+          cursor: pointer;
+      }
+
+      /* Product Card */
+      .product-card {
+          border: 1px solid transparent;
+          transition: all 0.3s ease;
+          position: relative;
+          background: #fff;
+          padding-bottom: 15px;
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+      }
+      .product-card:hover {
+          border-color: var(--gold);
+          box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      }
+      
+      .product-img-wrapper {
+          position: relative;
+          overflow: hidden;
+          margin-bottom: 15px;
+          background: #f7f7f7;
+          height: 320px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+      }
+      .product-img-wrapper img {
+          max-width: 90%;
+          max-height: 90%;
+          transition: transform 0.5s ease;
+      }
+      .product-card:hover .product-img-wrapper img {
+          transform: scale(1.05);
+      }
+
+      /* Badges */
+      .product-badge {
+          position: absolute;
+          top: 15px; left: 15px;
+          padding: 2px 10px;
+          font-size: 11px;
+          font-weight: 600;
+          text-transform: uppercase;
+          color: #fff;
+          z-index: 2;
+      }
+      .badge-new { background-color: var(--gold); }
+      .badge-sale { background-color: var(--black); }
+
+      /* Card Content */
+      .product-details { text-align: center; flex-grow: 1; display: flex; flex-direction: column; align-items: center; }
+      .product-title {
+          font-size: 15px;
+          font-weight: 500;
+          color: var(--black);
+          margin-bottom: 5px;
+          text-decoration: none;
+          display: block;
+      }
+      .product-title:hover { color: var(--gold); }
+      
+      .rating i { font-size: 12px; color: #ffb100; }
+      .rating i.text-muted { color: #ddd; }
+      
+      .product-price {
+          margin-top: 8px;
+          font-weight: 600;
+          color: var(--black);
+          margin-bottom: 15px;
+      }
+      .old-price {
+          text-decoration: line-through;
+          color: #999;
+          font-size: 13px;
+          margin-right: 5px;
+          font-weight: 400;
+      }
+
+      /* ADD TO CART BUTTON STYLE */
+      .btn-add-cart {
+          background-color: var(--black);
+          color: #fff;
+          border: none;
+          padding: 8px 20px;
+          font-size: 13px;
+          text-transform: uppercase;
+          transition: 0.3s;
+          margin-top: auto; /* Pushes button to bottom */
+          opacity: 0; /* Hidden by default */
+          transform: translateY(20px);
+          cursor: pointer;
+      }
+      .product-card:hover .btn-add-cart {
+          opacity: 1;
+          transform: translateY(0);
+      }
+      .btn-add-cart:hover {
+          background-color: var(--gold);
+          color: #fff;
+      }
+      /* Mobile view: Always show button */
+      @media (max-width: 768px) {
+          .btn-add-cart { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Cart Badge Style */
+      .cart-wrapper { position: relative; display: inline-block; }
+      .cart-count {
+          position: absolute;
+          top: -8px;
+          right: -8px;
+          background-color: var(--gold);
+          color: #fff;
+          font-size: 10px;
+          width: 18px;
+          height: 18px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+      }
+
+      /* Pagination */
+      .custom-pagination .page-item .page-link {
+          color: var(--black);
+          border: 1px solid #eee;
+          margin: 0 3px;
+          border-radius: 50%;
+          width: 40px; height: 40px;
+          display: flex; align-items: center; justify-content: center;
+      }
+      .custom-pagination .page-item.active .page-link {
+          background-color: var(--gold);
+          border-color: var(--gold);
+          color: #fff;
+      }
+      
+      /* Preloader */
+      #preloader {
+          position: fixed; top:0; left:0; width:100%; height:100%;
+          background: #fff; z-index: 9999;
+          display: flex; justify-content: center; align-items: center;
+          transition: opacity 0.5s ease;
+      }
+      .loader-hidden { opacity: 0; pointer-events: none; }
+      
+      /* Footer */
+      footer { background: #f9f9f9; padding-top: 50px; margin-top: 50px;}
+      .footer-heading { font-weight: 600; font-size: 16px; margin-bottom: 20px; }
+      .footer-links { list-style: none; padding: 0; }
+      .footer-links li { margin-bottom: 10px; }
+      .footer-links a:hover { color: var(--gold); }
+      .subscribe-btn { background: var(--black); color: #fff; border: none; padding: 8px 20px; }
+      .footer-social a { margin: 0 10px; color: var(--black); font-size: 18px; }
+      .copyright-area { border-top: 1px solid #eee; padding: 20px 0; margin-top: 40px; }
+      
+      .scroll-top-btn {
+          position: fixed; bottom: 20px; right: 20px;
+          background: var(--gold); color: #fff; border: none;
+          width: 40px; height: 40px; border-radius: 5px;
+          display: none; 
+          align-items: center; justify-content: center;
+          cursor: pointer;
+          z-index: 100;
+      }
+  </style>
+</head>
+<body>
+    <div id="preloader">
+        <img src="../images/logo.png" alt="Stelina Loader" class="loader-logo" style="max-width: 150px;">
+    </div>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 10000;">
+      <div id="cartToast" class="toast align-items-center text-bg-dark border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div class="d-flex">
+          <div class="toast-body">
+            <i class="bi bi-check-circle-fill text-success me-2"></i> Item added to cart!
+          </div>
+          <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+        </div>
+      </div>
+    </div>
+
+<header>
+  
+  <div class="container main-header">
+    <div class="row align-items-center">
+      
+      <div class="col-lg-3 col-md-12 text-center text-lg-start mb-3 mb-lg-0">
+        <a href="../website/index.html" class="logo-text">
+         <img src="../images/logo.png" alt="STELINA" style="max-height: 50px;">
+        </a>
+      </div>
+
+      <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+        <div class="header-search">
+            <form class="search-group" onsubmit="event.preventDefault();">
+            <input type="text" id="search-box" class="form-control search-input" placeholder="Search here">
+            
+            <button type="submit" class="search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-12 text-center text-lg-end icon-area">
+        <a href="../website/add-to-cart.html" class="icon-btn cart-wrapper">
+          <i style="color: black; " class="fa-solid fa-cart-shopping"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+        <a href="../website/user.html" class="icon-btn">
+          <i style="color: black; "  class="fa-regular fa-user"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-bar-wrapper">
+    <div class="container">
+      <div class="row align-items-center">
+        
+        <div class="col-lg-3 col-md-4 p-0 category-wrapper">
+          
+          <div class="cat-btn">
+            <i class="bi bi-list" style="font-size: 20px;"></i>
+            ALL CATEGORIES
+          </div>
+
+          <ul class="category-dropdown-list">
+            <li><a href="../website/new-arrival.html">New Arrivals </a></li>
+            <li><a href="../website/mens-product.html">Men Perfumes </a></li>
+            <li><a href="../website/women-product.html">Women Perfumes </a></li>
+            <li><a href="../website/body-sprays.html">Body Sprays</a></li>
+            <li><a href="../website/gift-sets.html">Gift Sets</a></li>
+            <li><a href="../website/accessories.html">Accessories</a></li>
+            <li><a href="../website/best-seller.html">Best Sellers</a></li>
+            
+          </ul>
+
+        </div>
+
+        <div class="col-lg-9 col-md-8 d-none d-md-block">
+          <ul class="main-menu justify-content-start ps-4">
+            <li><a href="../website/index.html">HOME </a></li>
+          
+            <li><a href="../website/about.html">About Us </a></li>
+            <li><a href="../website/contact-us.html">Contact Us </a></li>
+           
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<div class="breadcrumb-area">
+    <div class="container">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb m-0">
+                <li class="breadcrumb-item"><a href="#">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Accessories</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section class="shop-page-wrapper mb-5">
+    <div class="container">
+        <div class="row">
+
+            <div class="col-lg-3 col-md-4">
+                
+                <div class="sidebar-widget">
+                    <h5 class="widget-title">Categories</h5>
+                    <ul class="list-unstyled filter-list">
+                        <li><input type="checkbox"> <a href="../website/new-arrival.html">New Arrivals</a></li>
+                        <li><input type="checkbox"> <a href="../website/mens-product.html">Men's Perfume</a></li>
+                        <li><input type="checkbox"> <a href="../website/women-product.html">Women's Perfume</a></li>
+                        <li><input type="checkbox"> <a href="../website/body-sprays.html">Body Mists</a></li>
+                        <li><input type="checkbox"> <a href="../website/gift-sets.html">Gift Sets</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-widget">
+                    <h5 class="widget-title">Price</h5>
+                    <div class="price-filter-inputs">
+                        <input type="text" id="min-price" class="price-input" value="0">
+                        <span>-</span>
+                        <input type="text" id="max-price" class="price-input" value="500">
+                    </div>
+                </div>
+
+                 <div class="sidebar-widget" style="border: 2px solid var(--gold); padding: 20px; text-align: center;">
+                    <h5 style="font-size: 16px; margin-bottom: 10px;">Subscribe Newsletter</h5>
+                    <p style="font-size: 12px; color: #666; margin-bottom: 10px;">Get updates on new arrivals.</p>
+                    <input type="email" class="form-control mb-2" placeholder="Email" style="font-size: 13px;">
+                    <button class="btn btn-dark w-100" style="font-size: 12px;">SUBSCRIBE</button>
+                </div>
+
+            </div>
+
+            <div class="col-lg-9 col-md-8">
+                
+                <div class="shop-toolbar">
+                    <div class="d-flex align-items-center">
+                        <label class="me-2 text-muted small">Sort By:</label>
+                        <select class="toolbar-select" id="sort-select">
+                            <option value="default">Newest First</option>
+                            <option value="low-high">Price: Low to High</option>
+                            <option value="high-low">Price: High to Low</option>
+                        </select>
+                    </div>
+                    <div class="d-flex align-items-center">
+                       
+                        <div>
+                            <i class="bi bi-grid-3x3-gap-fill" style="font-size: 18px; color: var(--black);"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4" id="product-grid">
+                    
+                    <div class="col-lg-4 col-md-6 col-sm-6 product-column">
+                        <div class="product-card">
+                            <span class="product-badge badge-new">New</span>
+                            <div class="product-img-wrapper">
+                                <img src="../images/acccessories-1.jfif" alt="Product" onerror="this.src='https://placehold.co/300x300'">
+                            </div>
+                            <div class="product-details">
+                                <a href="#" class="product-title">Make-up & Perfume Vanity Tray</a>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star text-muted"></i>
+                                </div>
+                                <div class="product-price">$12.00</div>
+                                <button class="btn-add-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-6 product-column">
+                        <div class="product-card">
+                            <div class="product-img-wrapper">
+                                <img src="../images/accesspries-2.jfif" alt="Product" onerror="this.src='https://placehold.co/300x300'">
+                            </div>
+                            <div class="product-details">
+                                <a href="#" class="product-title">Perfume & Skincare Organixer Tray</a>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="product-price">$10.00</div>
+                                <button class="btn-add-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-6 product-column">
+                        <div class="product-card">
+                            <span class="product-badge badge-sale">Sale</span>
+                            <div class="product-img-wrapper">
+                                <img src="../images/accessories-3.avif" alt="Product" onerror="this.src='https://placehold.co/300x300'">
+                            </div>
+                            <div class="product-details">
+                                <a href="#" class="product-title">Transparent Cosmetics & Perfume Storage Tray</a>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star text-muted"></i>
+                                </div>
+                                <div class="product-price">$13.00</div>
+                                <button class="btn-add-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-6 product-column">
+                        <div class="product-card">
+                            <div class="product-img-wrapper">
+                                <img src="../images/accessories-4.jfif" alt="Product" onerror="this.src='https://placehold.co/300x300'">
+                            </div>
+                            <div class="product-details">
+                                <a href="#" class="product-title">Tier Desktop Perfume Organizer Tray</a>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="product-price">
+                                   $15.00
+                                </div>
+                                <button class="btn-add-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-6 product-column">
+                        <div class="product-card">
+                            <div class="product-img-wrapper">
+                                <img src="../images/accessories-5.jfif" alt="Product" onerror="this.src='https://placehold.co/300x300'">
+                            </div>
+                            <div class="product-details">
+                                <a href="#" class="product-title">Mini Refillable Perfume Atomizer Bottle</a>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-regular fa-star text-muted"></i>
+                                    <i class="fa-regular fa-star text-muted"></i>
+                                </div>
+                                <div class="product-price">$4.00</div>
+                                <button class="btn-add-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4 col-md-6 col-sm-6 product-column">
+                        <div class="product-card">
+                            <span class="product-badge badge-new">New</span>
+                            <div class="product-img-wrapper">
+                                <img src="../images/ccessories-.jfif" alt="Product" onerror="this.src='https://placehold.co/300x300'">
+                            </div>
+                            <div class="product-details">
+                                <a href="#" class="product-title">Pack of 5 mini Refillable Atomizer Sprays</a>
+                                <div class="rating">
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                    <i class="fa-solid fa-star"></i>
+                                </div>
+                                <div class="product-price">$9.00</div>
+                                <button class="btn-add-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="d-flex justify-content-center mt-5">
+                    <ul class="pagination custom-pagination">
+                        <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item "><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      <div class="col-md-3 mb-4">
+        <h5 class="footer-heading">QUICK MENU</h5>
+        <ul class="footer-links">
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">Life style</a></li>
+          <li><a href="#">Accents</a></li>
+          <li><a href="#">Tables</a></li>
+        </ul>
+      </div>
+      <div class="col-md-6 mb-4 px-md-5">
+        <h5 class="footer-heading">NEWSLETTER</h5>
+        <p class="newsletter-text">Sign up for our free video course.</p>
+        <form class="subscribe-form mx-auto" style="max-width: 400px;">
+          <input type="email" class="form-control mb-2" placeholder="Your email letter">
+          <button type="submit" class="subscribe-btn">SUBSCRIBE</button>
+        </form>
+        <div class="footer-social mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <h5 class="footer-heading">INFORMATION</h5>
+        <ul class="footer-links">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Delivery</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright-area">
+      <p class="m-0">Copyright © 2026 Stelina. All rights reserved</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" style="display:flex;">
+  <i class="bi bi-chevron-double-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    window.addEventListener("load", function () {
+        const loader = document.getElementById("preloader");
+        setTimeout(function() {
+            if(loader) {
+                loader.classList.add("loader-hidden");
+                loader.addEventListener("transitionend", function() {
+                    if (document.body.contains(loader)) document.body.removeChild(loader);
+                });
+            }
+        }, 1000);
+    });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // --- 1. FILTER, SORT & SEARCH LOGIC ---
+        // UPDATED: Added Search Elements
+        const minPriceInput = document.getElementById('min-price');
+        const maxPriceInput = document.getElementById('max-price');
+        const sortSelect = document.getElementById('sort-select');
+        const searchInput = document.getElementById('search-box'); // NEW
+        const productGrid = document.getElementById('product-grid');
+        
+        let products = Array.from(document.querySelectorAll('.product-column'));
+        products.forEach((product, index) => {
+            product.setAttribute('data-original-index', index);
+        });
+
+        function getPrice(productDiv) {
+            const priceElement = productDiv.querySelector('.product-price');
+            if (!priceElement) return 0;
+            let priceText = priceElement.innerText || priceElement.textContent;
+            const oldPriceElement = priceElement.querySelector('.old-price');
+            if (oldPriceElement) {
+                priceText = priceText.replace(oldPriceElement.innerText, '');
+            }
+            return parseFloat(priceText.replace(/[^0-9.]/g, '')) || 0;
+        }
+
+        function filterAndSortProducts() {
+            let minVal = parseFloat(minPriceInput.value.replace(/[^0-9.]/g, '')) || 0;
+            let maxVal = parseFloat(maxPriceInput.value.replace(/[^0-9.]/g, '')) || Infinity;
+            let sortValue = sortSelect ? sortSelect.value : 'default';
+            // NEW: Get search term
+            let searchTerm = searchInput ? searchInput.value.toUpperCase().trim() : '';
+            
+            let sortedProducts = [...products];
+
+            if (sortValue === 'low-high') {
+                sortedProducts.sort((a, b) => getPrice(a) - getPrice(b));
+            } else if (sortValue === 'high-low') {
+                sortedProducts.sort((a, b) => getPrice(b) - getPrice(a));
+            } else {
+                sortedProducts.sort((a, b) => a.getAttribute('data-original-index') - b.getAttribute('data-original-index'));
+            }
+
+            // Clear grid
+            while (productGrid.firstChild) {
+                productGrid.removeChild(productGrid.firstChild);
+            }
+
+            // Append filtered/sorted products
+            sortedProducts.forEach(product => {
+                let price = getPrice(product);
+                // NEW: Get Title for search
+                let title = product.querySelector('.product-title').innerText || product.querySelector('.product-title').textContent;
+                
+                let showProduct = true;
+
+                // Check Price
+                if (price < minVal || price > maxVal) showProduct = false;
+
+                // NEW: Check Search Term
+                if (searchTerm !== '' && title.toUpperCase().indexOf(searchTerm) === -1) {
+                    showProduct = false;
+                }
+
+                if (showProduct) {
+                    product.style.display = 'block';
+                    productGrid.appendChild(product);
+                } else {
+                    product.style.display = 'none';
+                    productGrid.appendChild(product);
+                }
+            });
+        }
+
+        if(minPriceInput) minPriceInput.addEventListener('input', filterAndSortProducts);
+        if(maxPriceInput) maxPriceInput.addEventListener('input', filterAndSortProducts);
+        if(sortSelect) sortSelect.addEventListener('change', filterAndSortProducts);
+        // NEW: Add event listener for Search
+        if(searchInput) searchInput.addEventListener('keyup', filterAndSortProducts);
+
+
+        // --- 2. ADD TO CART LOGIC ---
+        
+        // Initialize Cart from LocalStorage
+        let cart = JSON.parse(localStorage.getItem('stelina-cart')) || [];
+        const cartCountElement = document.getElementById('cart-count');
+        const cartToastElement = document.getElementById('cartToast');
+        
+        // Initialize Bootstrap Toast safely
+        let toast;
+        if (cartToastElement) {
+            toast = new bootstrap.Toast(cartToastElement);
+        }
+
+        function updateCartUI() {
+            if(cartCountElement) {
+                cartCountElement.innerText = cart.length;
+                if(cart.length === 0) {
+                    cartCountElement.style.display = 'none';
+                } else {
+                    cartCountElement.style.display = 'flex';
+                }
+            }
+        }
+        
+        // Load initial count
+        updateCartUI();
+
+        // Add Click Event to Buttons using Event Delegation
+        document.body.addEventListener('click', function(e) {
+            if (e.target && e.target.classList.contains('btn-add-cart')) {
+                e.preventDefault();
+                
+                const button = e.target;
+                const card = button.closest('.product-card');
+                
+                if(card) {
+                    const title = card.querySelector('.product-title').innerText;
+                    
+                    const priceEl = card.querySelector('.product-price');
+                    let priceText = priceEl.innerText;
+                    const oldPriceEl = priceEl.querySelector('.old-price');
+                    if(oldPriceEl) {
+                        priceText = priceText.replace(oldPriceEl.innerText, '').trim();
+                    }
+                    
+                    const image = card.querySelector('.product-img-wrapper img').src;
+
+                    const product = {
+                        title: title,
+                        price: priceText,
+                        image: image,
+                        id: Date.now()
+                    };
+
+                    cart.push(product);
+                    localStorage.setItem('stelina-cart', JSON.stringify(cart));
+                    updateCartUI();
+                    if(toast) toast.show();
+                    console.log('Added to cart:', product);
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

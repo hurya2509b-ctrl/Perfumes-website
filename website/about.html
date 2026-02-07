@@ -1,0 +1,337 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STELINA – Luxury Perfume Store</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" >
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+   <style>
+        :root { --gold: #b89b6a; --black: #222; --text: #666; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text); }
+        h1, h2, h3, h4, h5 { font-family: 'Jost', sans-serif; color: var(--black); font-weight: 600; }
+
+        /* Breadcrumb */
+        .breadcrumb-section { background: #f7f7f7; padding: 40px 0; margin-bottom: 50px; }
+        .breadcrumb a { color: #999; text-decoration: none; }
+        .breadcrumb .active { color: var(--black); }
+
+        /* Story Section */
+        .story-img { position: relative; padding: 20px; border: 1px solid #eee; }
+        .story-img img { width: 100%; display: block; }
+        .signature { font-family: 'Herr Von Muellerhoff', cursive; font-size: 30px; color: var(--gold); margin-top: 20px; }
+
+        /* Service Features */
+        .feature-box { text-align: center; padding: 30px 15px; border: 1px solid #eee; transition: 0.3s; height: 100%; }
+        .feature-box:hover { border-color: var(--gold); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .feature-icon { font-size: 40px; color: var(--gold); margin-bottom: 15px; }
+
+        /* Team Section */
+        .team-card { position: relative; margin-bottom: 30px; overflow: hidden; }
+        .team-img { position: relative; overflow: hidden; }
+        .team-img img { width: 100%; transition: 0.5s; }
+        .team-card:hover .team-img img { transform: scale(1.1); }
+        
+        /* Social Icons Overlay */
+        .team-social {
+            position: absolute; bottom: -50px; left: 0; width: 100%; 
+            display: flex; justify-content: center; gap: 10px; transition: 0.4s;
+            padding-bottom: 20px;
+        }
+        .team-card:hover .team-social { bottom: 0; }
+        .social-btn {
+            width: 35px; height: 35px; background: #fff; color: var(--black);
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+            transition: 0.3s; cursor: pointer;
+        }
+        .social-btn:hover { background: var(--gold); color: #fff; }
+
+        .team-info { text-align: center; padding-top: 15px; }
+        .team-role { color: var(--gold); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <div id="preloader">
+        <img src="../images/logo.png" alt="Stelina Loader" class="loader-logo">
+    </div>
+
+<header>
+  
+  <div class="container main-header">
+    <div class="row align-items-center">
+      
+      <div class="col-lg-3 col-md-12 text-center text-lg-start mb-3 mb-lg-0">
+        <a href="../website/index.html" class="logo-text">
+         
+         <img src="../images/logo.png" alt="">
+        </a>
+      </div>
+
+      <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+        <div class="header-search">
+          <form class="search-group">
+            <input type="text" class="form-control search-input" placeholder="Search here">
+            
+
+            <button type="submit" class="search-btn">
+              <i class="bi bi-search"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-12 text-center text-lg-end icon-area">
+        <a href="" class="icon-btn">
+          <i style="color: black; " class="fa-solid fa-cart-shopping"></i>
+         
+        </a>
+        <a href="../website/user.html" class="icon-btn">
+          <i style="color: black; "  class="fa-regular fa-user"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-bar-wrapper">
+    <div class="container">
+      <div class="row align-items-center">
+        
+        <div class="col-lg-3 col-md-4 p-0 category-wrapper">
+          
+          <div class="cat-btn">
+            <i class="bi bi-list" style="font-size: 20px;"></i>
+            ALL CATEGORIES
+          </div>
+
+          <ul class="category-dropdown-list">
+            <li><a href="../website/new-arrival.html">New Arrivals </a></li>
+            <li><a href="../website/mens-product.html">Men Perfumes </a></li>
+            <li><a href="../website/women-product.html">Women Perfumes </a></li>
+            <li><a href="../website/body-sprays.html">Body Sprays</a></li>
+            <li><a href="../website/gift-sets.html">Gift Sets</a></li>
+            <li><a href="../website/accessories.html">Accessories</a></li>
+            <li><a href="../website/best-seller.html">Best Sellers</a></li>
+            
+          </ul>
+
+        </div>
+
+        <div class="col-lg-9 col-md-8 d-none d-md-block">
+          <ul class="main-menu justify-content-start ps-4">
+            <li><a href="../website/index.html">HOME </a></li>
+          
+            <li><a href="../website/about.html">About Us </a></li>
+            <li><a href="../website/contact-us.html">Contact Us </a></li>
+           
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</header>
+
+    <div class="container mb-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4">
+                <div class="story-img">
+                    <img src="https://images.unsplash.com/photo-1595429035839-c99c298ffdde?q=80&w=800&auto=format&fit=crop" alt="Our Story">
+                </div>
+            </div>
+            <div class="col-lg-6 ps-lg-5">
+                <h3 class="mb-3">Welcome to Stelina</h3>
+                <h5 class="text-muted fw-normal mb-4">The Art of Luxury Perfumes</h5>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras lacusa vel velit dignissim, eu finibus leo tristique. Vivamus condimentum sapien sit amet augue luctus, eu sollicitudin est pellentesque.</p>
+                <p>Maecenas tempus, tellus eget condimentum rhoncus, sem quam semper libero, sit amet adipiscing sem neque sed ipsum. Nam quam nunc, blandit vel, luctus pulvinar.</p>
+                
+                <div class="mt-4">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_sample.svg/1200px-Signature_sample.svg.png" style="height: 40px; opacity: 0.6;" alt="Signature">
+                    <p class="small text-muted mt-2">CEO & Founder</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-truck feature-icon"></i>
+                    <h6>Free Shipping</h6>
+                    <p class="small m-0">On all orders over $100</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-gift feature-icon"></i>
+                    <h6>Special Gift Cards</h6>
+                    <p class="small m-0">The perfect gift for anyone</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-arrow-counterclockwise feature-icon"></i>
+                    <h6>Money Back</h6>
+                    <p class="small m-0">Return within 30 days</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="feature-box">
+                    <i class="bi bi-headset feature-icon"></i>
+                    <h6>24/7 Support</h6>
+                    <p class="small m-0">Call us anytime</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <h3 class="text-center mb-5">Meet Our Team</h3>
+        <div class="row">
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=500&auto=format&fit=crop" alt="Team">
+                        <div class="team-social">
+                            <div class="social-btn"><i class="bi bi-facebook"></i></div>
+                            <div class="social-btn"><i class="bi bi-twitter"></i></div>
+                            <div class="social-btn"><i class="bi bi-instagram"></i></div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h5>James Koster</h5>
+                        <p class="team-role">Perfumer</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="team-card">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=500&auto=format&fit=crop" alt="Team">
+                        <div class="team-social">
+                            <div class="social-btn"><i class="bi bi-facebook"></i></div>
+                            <div class="social-btn"><i class="bi bi-twitter"></i></div>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h5>Anna Breyer</h5>
+                        <p class="team-role">Marketing</p>
+                    </div>
+                </div>
+            </div>
+             </div>
+    </div>
+
+<footer>
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="footer-heading">QUICK MENU</h5>
+        <ul class="footer-links">
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">Life style</a></li>
+          <li><a href="#">Accents</a></li>
+          <li><a href="#">Tables</a></li>
+          <li><a href="#">Dining</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 mb-4 px-md-5">
+        <h5 class="footer-heading">NEWSLETTER</h5>
+        <p class="newsletter-text">
+          Sign up for our free video course and urban garden inspiration
+        </p>
+        
+        <form class="subscribe-form mx-auto" style="max-width: 400px;">
+          <input type="email" class="form-control" placeholder="Your email letter">
+          <button type="submit" class="subscribe-btn">SUBSCRIBE</button>
+        </form>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="footer-heading">INFORMATION</h5>
+        <ul class="footer-links">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Delivery</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Return</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="copyright-area">
+      <p class="m-0">Copyright © 2026 Stelina . All rights reserved</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+  <i class="bi bi-chevron-double-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Simple Script for Main Hero Slider (Manual)
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide-item');
+  const dots = document.querySelectorAll('.main-slider-wrapper .dot');
+
+  function changeSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    slides[index].classList.add('active');
+    if(dots[index]) dots[index].classList.add('active');
+    currentSlide = index;
+  }
+  
+  // Auto loop for hero slider
+  setInterval(() => {
+    let next = (currentSlide + 1) % slides.length;
+    changeSlide(next);
+  }, 4000);
+</script>
+<script>
+    window.addEventListener("load", function () {
+        const loader = document.getElementById("preloader");
+        
+        /* YAHAN TIME SET KAREIN:
+           1000 = 1 Second
+           2000 = 2 Seconds (Recommended)
+           120000 = 2 Minutes
+        */
+        const loadingTime = 2000; // Abhi ye 2 seconds ke liye set hai
+
+        setTimeout(function() {
+            // Loader ko chupane wali class add karein
+            loader.classList.add("loader-hidden");
+            
+            // Jab fade-out animation poora ho jaye, tab element ko hata dein
+            loader.addEventListener("transitionend", function() {
+                if (document.body.contains(loader)) {
+                    document.body.removeChild(loader);
+                }
+            });
+        }, loadingTime);
+    });
+</script>
+</body>
+</html>

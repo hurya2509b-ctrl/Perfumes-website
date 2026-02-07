@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>STELINA – Luxury Perfume Store</title>
+  <link rel="icon" type="image/png" href="../images/logo.png" >
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+ 
+</head>
+<body>
+    <div id="preloader">
+        <img src="../images/logo.png" alt="Stelina Loader" class="loader-logo">
+    </div>
+
+<header>
+  
+  <div class="container main-header">
+    <div class="row align-items-center">
+      
+      <div class="col-lg-3 col-md-12 text-center text-lg-start mb-3 mb-lg-0">
+        <a href="../website/index.html" class="logo-text">
+         
+         <img src="../images/logo.png" alt="">
+        </a>
+      </div>
+
+    <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+  <div class="header-search">
+    <form class="search-group" onsubmit="event.preventDefault();">
+      
+      <input type="text" id="search-box" class="form-control search-input" placeholder="Search here" onkeyup="filterProducts()">
+      
+      <button type="submit" class="search-btn">
+        <i class="bi bi-search"></i>
+      </button>
+    </form>
+  </div>
+</div>
+
+      <div class="col-lg-3 col-md-12 text-center text-lg-end icon-area">
+        <a href="../website/add-to-cart.html" class="icon-btn">
+          <i style="color: black; " class="fa-solid fa-cart-shopping"></i>
+         
+        </a>
+        <a href="../website/user.html" class="icon-btn">
+          <i style="color: black; "  class="fa-regular fa-user"></i>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="nav-bar-wrapper">
+    <div class="container">
+      <div class="row align-items-center">
+        
+        <div class="col-lg-3 col-md-4 p-0 category-wrapper">
+          
+          <div class="cat-btn">
+            <i class="bi bi-list" style="font-size: 20px;"></i>
+            ALL CATEGORIES
+          </div>
+
+          <ul class="category-dropdown-list">
+            <li><a href="../website/new-arrival.html">New Arrivals </a></li>
+            <li><a href="../website/mens-product.html">Men Perfumes </a></li>
+            <li><a href="../website/women-product.html">Women Perfumes </a></li>
+            <li><a href="../website/body-sprays.html">Body Sprays</a></li>
+            <li><a href="../website/gift-sets.html">Gift Sets</a></li>
+            <li><a href="../website/accessories.html">Accessories</a></li>
+            <li><a href="../website/best-seller.html">Best Sellers</a></li>
+            
+          </ul>
+
+        </div>
+
+        <div class="col-lg-9 col-md-8 d-none d-md-block">
+          <ul class="main-menu justify-content-start ps-4">
+            <li><a href="../website/index.html">HOME </a></li>
+          
+            <li><a href="../website/about.html">About Us </a></li>
+            <li><a href="../website/contact-us.html">Contact Us </a></li>
+           
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</header>
+
+<section class="container my-4 hero-section">
+  <div class="row g-4">
+    
+    <div class="col-lg-8">
+      <div class="main-slider-wrapper">
+        
+        <div class="slide-item active">
+          <div class="slide-img-wrap">
+            <img   src="../images/slider-1.jpg" class="hero-img" alt="Spring Collection">
+          </div>
+          <div class="slide-text">
+            <span class="slide-tag">Sale up to 40% off!</span>
+            <h2>Spring Summer<br>Collection</h2>
+            <div class="price-wrap">New Price: <span>$270.00</span></div>
+            <a href="#" class="shop-btn-link">SHOP NOW</a>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-wrap">
+            <img  src="../images/slider-2.jpg" class="hero-img" alt="Fresh Scent">
+          </div>
+          <div class="slide-text">
+            <span class="slide-tag">Take A Perfume</span>
+            <h2>Up To 25% Off<br>Order Now</h2>
+            <div class="price-wrap">Save Price: <span>$170.00</span></div>
+            <a href="#" class="shop-btn-link">SHOP NOW</a>
+          </div>
+        </div>
+
+        <div class="slide-item">
+          <div class="slide-img-wrap">
+             <img src="../images/slider-3.jpg" class="hero-img" alt="Best Collection">
+          </div>
+          <div class="slide-text">
+            <span class="slide-tag">Stelina Best Collection</span>
+            <h2>A Range Of<br>Perfume</h2>
+            <div class="price-wrap">New Price: <span>$290.00</span></div>
+            <a href="#" class="shop-btn-link">SHOP NOW</a>
+          </div>
+        </div>
+
+        <div class="slider-dots">
+          <div class="dot active" onclick="changeSlide(0)"></div>
+          <div class="dot" onclick="changeSlide(1)"></div>
+          <div class="dot" onclick="changeSlide(2)"></div>
+        </div>
+
+      </div>
+    </div>
+
+   <div class="col-lg-4 d-flex flex-column gap-4">
+    
+    <div class="side-banner-1">
+        
+        
+        <div class="side-text">
+            <h3>Pick Your<br>Items</h3>
+            <p class="text-muted small mb-3">Adipiscing elit curabitur <br> senectus sem</p>
+            <a href="#" class="shop-btn-link" style="padding: 8px 20px; font-size: 12px;">SHOP NOW</a>
+        </div>
+    </div>
+
+    <div class="side-banner-2">
+        
+        
+        <div class="side-text">
+            <h3>Best Of<br>Products</h3>
+            <p class="text-muted small mb-2">Cras pulvinar loresum <br> dolor conse</p>
+            <span class="fw-bold fs-4" style="color:#b89b6a">$379.00</span>
+        </div>
+    </div>
+
+</div>
+
+  </div>
+</section>
+
+<section class="container my-5 py-4">
+  <div class="text-center">
+    <h3 class="section-title">DEAL OF THE DAY</h3>
+  </div>
+  <div id="dealCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-inner" style="padding: 10px;">
+      <div class="carousel-item active">
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="deal-card">
+              
+              <div class="product-img-wrap">
+                <img src="../images/product-1.jpg" alt="Perfume">
+                <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+                </div>
+              </div>
+             
+              <div class="text-center">
+                <a href="#" class="product-name">Glorious Eau</a>
+                <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+                <div class="price-box"><del>$65.00</del> <strong>$45.00</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="deal-card">
+             
+              <div class="product-img-wrap">
+                <img src="../images/product-2.jpg" alt="Perfume">
+                <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+                </div>
+              </div>
+              
+              <div class="text-center">
+                <a href="#" class="product-name">Bibliotheque</a>
+                <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <div class="price-box"><del>$95.00</del> <strong>$80.00</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="deal-card">
+             
+              <div class="product-img-wrap">
+                <img src="../images/product-3.jpg" alt="Perfume">
+                <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+                </div>
+              </div>
+             
+              <div class="text-center">
+                <a href="#" class="product-name">Dunas De Un</a>
+                <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i></div>
+                <div class="price-box"><del>$120.00</del> <strong>$99.00</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-sm-6 col-lg-3">
+            <div class="deal-card">
+           
+              <div class="product-img-wrap">
+                <img src="../images/product-4.jpg" alt="Perfume">
+                <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+                </div>
+              </div>
+              
+              <div class="text-center">
+                <a href="#" class="product-name">Cuerpo Eau</a>
+                <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+                <div class="price-box"><del>$50.00</del> <strong>$35.00</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="container my-5">
+    <div class="row g-4">
+        
+        <div class="col-md-6">
+            <div class="collection-banner-1">
+                <div class="col-text">
+                    <h6>TOP STAFF PICK</h6>
+                    <h3>Best Collection</h3>
+                    <p>Proin interdum magna primis id consequat. Special items for you.</p>
+                    <a href="#" class="shop-btn-link">SHOP NOW</a>
+                </div>
+                
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="collection-banner-2">
+                <div class="col-text">
+                    <h3>Maybe You've<br>Earned It</h3>
+                    <p>Use code: <strong>STELINA</strong> Get 25% Off for all items!</p>
+                    <a href="#" class="shop-btn-link">SHOP NOW</a>
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="container my-5">
+    <div class="wide-banner">
+        <div class="wide-content">
+            <h2>Collection Arrived</h2>
+            <p>You have no items & Are you
+                  <br> ready to use? come & shop with us!</p>
+            <span class="price-large"><small>Price from:</small> $45.00</span>
+            <a href="#" class="shop-btn-link">SHOP NOW</a>
+        </div>
+    </div>
+</section>
+<section class="container my-5 py-4">
+  
+  <ul class="nav nav-pills custom-tabs justify-content-center mb-5" id="productTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="bestseller-tab" data-bs-toggle="pill" data-bs-target="#bestseller" type="button" role="tab">Bestseller</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="new-tab" data-bs-toggle="pill" data-bs-target="#new" type="button" role="tab">New Arrivals</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="rated-tab" data-bs-toggle="pill" data-bs-target="#rated" type="button" role="tab">Top Rated</button>
+    </li>
+  </ul>
+
+  <div class="tab-content" id="productTabsContent">
+    
+    <div class="tab-pane fade show active" id="bestseller" role="tabpanel">
+      <div class="row g-4">
+        
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+          
+            <div class="simple-img-wrap">
+              <img src="../images/product-7.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <a href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">Blanche Parfum</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i><i class="bi bi-star"></i></div>
+            <div class="price-box" style="color: #ab8e66;"><del>$65.00</del> <strong>$45.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+        
+            <div class="simple-img-wrap">
+              <img src="../images/product-9.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <Tuscan href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">Tuscan Creations</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+            <div class="price-box"><del>$65.00</del> <strong>$45.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+            
+            <div class="simple-img-wrap">
+              <img src="../images/product-10.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <Terra href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">Terra Rossa</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <div class="price-box"><del>$65.00</del> <strong>$45.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+          
+            <div class="simple-img-wrap">
+              <img src="../images/product-11.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <Glorious href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">Glorious Eau</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+            <div class="price-box"><del>$65.00</del> <strong>$45.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+        
+            <div class="simple-img-wrap">
+              <img src="../images/product-12.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <a href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">The Alchemist</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i></div>
+            <div class="price-box" style="color: #ab8e66;"><del>$90.00</del> <strong>$75.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+         
+            <div class="simple-img-wrap">
+              <img src="../images/product-13.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <a href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">Garden A Winter</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+            <div class="price-box" style="color: #ab8e66;"><del>$55.00</del> <strong>$35.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+          
+            <div class="simple-img-wrap">
+              <img src="../images/product-14.jpg" alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <a href="#" class="product-name" style="color: #ab8e66; text-decoration: none;">Melody Eau</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+            <div class="price-box" style="color: #ab8e66;"><del>$110.00</del> <strong>$95.00</strong></div>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-3">
+          <div class="simple-card text-center">
+        
+            <div class="simple-img-wrap">
+              <img src="../images/product-15.jpg " alt="Perfume">
+              <div class="overlay-actions">
+                  <button class="action-btn"><i class="bi bi-heart"></i></button>
+                  <button class="action-btn"><i class="bi bi-search"></i></button>
+                  <button class="action-btn"><i class="bi bi-bag"></i></button>
+              </div>
+            </div>
+            <a href="#" class="product-name" style="text-decoration: none;color: #ab8e66;">Toilette</a>
+            <div class="stars text-warning small"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
+            <div class="price-box" style="color: #ab8e66;" ><del>$85.00</del> <strong>$60.00</strong></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tab-pane fade" id="new" role="tabpanel">
+      <div class="text-center py-5 text-muted">New Arrivals content goes here...</div>
+    </div>
+
+    <div class="tab-pane fade" id="rated" role="tabpanel">
+      <div class="text-center py-5 text-muted">Top Rated content goes here...</div>
+    </div>
+
+  </div>
+</section>
+<section class="container-fluid service-bar mt-5">
+  <div class="container">
+    <div class="row g-4">
+      
+      <div class="col-md-4">
+        <div class="service-box">
+          <i class="bi bi-rocket-takeoff service-icon"></i>
+          <div class="service-content">
+            <h5>EU Free Delivery</h5>
+            <p>Free Delivery on all order from EU with price more than $90.00</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-box">
+          <i class="bi bi-arrow-counterclockwise service-icon"></i>
+          <div class="service-content">
+            <h5>Money Guarantee</h5>
+            <p>30 Days money back guarantee no question asked!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-box">
+          <i class="bi bi-shield-lock service-icon"></i>
+          <div class="service-content">
+            <h5>Online Support 24/7</h5>
+            <p>We're here to support to you. Let's shopping now!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="container my-5 py-5">
+  
+  <div class="text-center mb-5">
+    <h3 class="section-title">OUR LATEST NEWS</h3>
+  </div>
+
+  <div class="row g-4">
+    
+    <div class="col-md-4">
+      <div class="news-card">
+        <div class="news-img-wrap">
+          <img src="../images/new-1.jpg" alt="News 1">
+        </div>
+        <div class="news-body">
+          <span class="news-meta">August 17, 09:14 AM</span>
+          <a href="#" class="news-title">We bring you the best</a>
+          <p class="news-excerpt">Phasellus condimentum nulla a arcu lacinia, a venenatis ex congue. Mauris nec ante magna.</p>
+          <a href="#" class="read-more-link">READ MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="news-card">
+        <div class="news-img-wrap">
+          <img src="../images/new-2.jpg" alt="News 2">
+        </div>
+        <div class="news-body">
+          <span class="news-meta">August 17, 09:14 AM</span>
+          <a href="#" class="news-title">We know that buying Items</a>
+          <p class="news-excerpt">Using Lorem Ipsum allows designers to put together layouts and the form content.</p>
+          <a href="#" class="read-more-link">READ MORE</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="news-card">
+        <div class="news-img-wrap">
+          <div class="position-relative">
+             <img src="../images/new-3.jpg" alt="News 3">
+             <div class="position-absolute top-50 start-50 translate-middle">
+                <i class="bi bi-play-circle text-white" style="font-size: 3rem; opacity: 0.8;"></i>
+             </div>
+          </div>
+        </div>
+        <div class="news-body">
+          <span class="news-meta">August 17, 09:14 AM</span>
+          <a href="#" class="news-title">We design functional Items</a>
+          <p class="news-excerpt">Risus non porta suscipit lobortis habitasse felis, aptent interdum pretium ut.</p>
+          <a href="#" class="read-more-link">READ MORE</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+<section class="container-fluid p-0 my-5">
+  
+  <div class="container text-center mb-4">
+    <i class="bi bi-instagram insta-icon"></i>
+    <h3 class="insta-title d-block">Instagram Feed</h3>
+    <p class="text-muted small mt-2">Follow us on @stelina_perfume</p>
+  </div>
+
+  <div class="insta-grid">
+    
+    <div class="insta-item">
+      <img src="../images/insta-1.jpg" alt="Insta 1">
+      <div class="insta-overlay">
+        <i class="bi bi-instagram"></i>
+      </div>
+    </div>
+
+    <div class="insta-item">
+      <img src="../images/insta-2.jpg" alt="Insta 2">
+      <div class="insta-overlay">
+        <i class="bi bi-instagram"></i>
+      </div>
+    </div>
+
+    <div class="insta-item">
+      <img src="../images/insta-3.jpg" alt="Insta 3">
+      <div class="insta-overlay">
+        <i class="bi bi-instagram"></i>
+      </div>
+    </div>
+
+    <div class="insta-item">
+      <img src="../images/insta-4.jpg" alt="Insta 4">
+      <div class="insta-overlay">
+        <i class="bi bi-instagram"></i>
+      </div>
+    </div>
+
+    <div class="insta-item">
+      <img src="../images/insta-5.jpg" alt="Insta 5">
+      <div class="insta-overlay">
+        <i class="bi bi-instagram"></i>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container text-center">
+    <div class="row justify-content-center">
+      
+      <div class="col-md-3 mb-4">
+        <h5 class="footer-heading">QUICK MENU</h5>
+        <ul class="footer-links">
+          <li><a href="#">New arrivals</a></li>
+          <li><a href="#">Life style</a></li>
+          <li><a href="#">Accents</a></li>
+          <li><a href="#">Tables</a></li>
+          <li><a href="#">Dining</a></li>
+        </ul>
+      </div>
+
+      <div class="col-md-6 mb-4 px-md-5">
+        <h5 class="footer-heading">NEWSLETTER</h5>
+        <p class="newsletter-text">
+          Sign up for our free video course and urban garden inspiration
+        </p>
+        
+        <form class="subscribe-form mx-auto" style="max-width: 400px;">
+          <input type="email" class="form-control" placeholder="Your email letter">
+          <button type="submit" class="subscribe-btn">SUBSCRIBE</button>
+        </form>
+
+        <div class="footer-social">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-twitter"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <div class="col-md-3 mb-4">
+        <h5 class="footer-heading">INFORMATION</h5>
+        <ul class="footer-links">
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Delivery</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Return</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="copyright-area">
+      <p class="m-0">Copyright © 2026 Stelina . All rights reserved</p>
+    </div>
+  </div>
+</footer>
+
+<button class="scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+  <i class="bi bi-chevron-double-up"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Simple Script for Main Hero Slider (Manual)
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide-item');
+  const dots = document.querySelectorAll('.main-slider-wrapper .dot');
+
+  function changeSlide(index) {
+    slides.forEach(s => s.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    slides[index].classList.add('active');
+    if(dots[index]) dots[index].classList.add('active');
+    currentSlide = index;
+  }
+  
+  // Auto loop for hero slider
+  setInterval(() => {
+    let next = (currentSlide + 1) % slides.length;
+    changeSlide(next);
+  }, 4000);
+</script>
+
+<script>
+    function filterProducts() {
+        // 1. Search box ki value uthana
+        let searchInput = document.getElementById('search-box').value.toUpperCase();
+
+        // 2. Saare products aur unke title pakadna
+        let cards = document.querySelectorAll('.product-card');
+        let titles = document.querySelectorAll('.product-title');
+
+        // 3. Loop chalana
+        for (let i = 0; i < cards.length; i++) {
+            let titleText = titles[i].innerText || titles[i].textContent;
+
+            // 4. Check karna ki match ho raha hai ya nahi
+            if (titleText.toUpperCase().indexOf(searchInput) > -1) {
+                cards[i].style.display = ""; // Dikhao
+            } else {
+                cards[i].style.display = "none"; // Chhupa do
+            }
+        }
+    }
+</script>
+<script>
+    window.addEventListener("load", function () {
+        const loader = document.getElementById("preloader");
+        
+        /* YAHAN TIME SET KAREIN:
+           1000 = 1 Second
+           2000 = 2 Seconds (Recommended)
+           120000 = 2 Minutes
+        */
+        const loadingTime = 2000; // Abhi ye 2 seconds ke liye set hai
+
+        setTimeout(function() {
+            // Loader ko chupane wali class add karein
+            loader.classList.add("loader-hidden");
+            
+            // Jab fade-out animation poora ho jaye, tab element ko hata dein
+            loader.addEventListener("transitionend", function() {
+                if (document.body.contains(loader)) {
+                    document.body.removeChild(loader);
+                }
+            });
+        }, loadingTime);
+    });
+</script>
+</body>
+</html>
